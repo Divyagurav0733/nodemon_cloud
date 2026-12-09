@@ -15,11 +15,41 @@ A joint Cloud Computing Lab and IoT Lab project
 - Offline buffering on the gateway (up to 30 events)
 
 ## Architecture
-```mermaid
-flowchart LR
-  T[BLE tags] --> G[ESP32 gateways] --> H[Azure IoT Hub] --> F[Azure Functions] --> D[(PostgreSQL)]
-  D --> A[Static Web Apps API] --> U[React dashboard]
-  F --> C[Communication Services alerts]
+```
++------------------+
+|     BLE Tags     |
++------------------+
+         |  Bluetooth Low Energy
+         v
++------------------+
+|  ESP32 Gateways  |
++------------------+
+         |  MQTT over TLS
+         v
++------------------+
+|  Azure IoT Hub   |
++------------------+
+         |
+         v
++------------------+       +--------------------------------+
+| Azure Functions  | ----> | Azure Communication Services   |
++------------------+       | (email / SMS alerts)           |
+         |                 +--------------------------------+
+         v
++------------------+
+|    PostgreSQL    |
++------------------+
+         ^
+         |  queries
++------------------+
+| Static Web Apps  |
+|       API        |
++------------------+
+         ^
+         |  HTTP requests
++------------------+
+| React Dashboard  |
++------------------+
 ```
 
 ## Tech stack
